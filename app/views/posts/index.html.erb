@@ -1,0 +1,13 @@
+<!-- filepath: /Users/endouwataru/tweet_app/tweet_app/app/views/posts/index.html.erb -->
+<h2>つぶやき一覧</h2>
+<%= link_to '新規投稿', new_post_path, class: "btn" %>
+<ul>
+  <% @posts.each do |post| %>
+    <li>
+      <%= post.content %>
+      <%= link_to '編集', edit_post_path(post), class: "btn" %> |
+      <%= link_to '削除', post, method: :delete, data: { confirm: '本当に削除しますか？' }, class: "btn" %>
+      | <%= link_to '詳細', post, class: "btn" %>
+    </li>
+  <% end %>
+</ul>
